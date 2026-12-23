@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Price Prediction Form</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg,#4facfe,#00f2fe);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .form-container{
+            background:#fff;
+            padding:30px 40px;
+            width:360px;
+            border-radius:12px;
+            box-shadow:0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .form-container h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        .input-box{
+            margin-bottom:15px;
+        }
+
+        .input-box label{
+            display:block;
+            font-size:14px;
+            margin-bottom:6px;
+            color:#444;
+        }
+
+        .input-box input,
+        .input-box select{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            outline:none;
+            font-size:14px;
+        }
+
+        .input-box input:focus,
+        .input-box select:focus{
+            border-color:#4facfe;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#4facfe;
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#00c6ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Car Price Prediction</h2>
+
+    <form action="/" method="POST">
+
+        <div class="input-box">
+            <label>KMs Driven</label>
+            <input type="number" name="kms_driven" placeholder="Enter Kilometers Driven" required>
+        </div>
+
+       <div class="input-box">
+    <label>Owner Type</label>
+    <select name="owner" required>
+        <option value="">Select Owner</option>
+        <option value="1">First Owner</option>
+        <option value="2">Second Owner</option>
+        <option value="3">Third Owner</option>
+        <option value="4">Fourth & Above Owner</option>
+        <option value="0">Test Drive Car</option>
+    </select>
+</div>
+
+
+        <div class="input-box">
+            <label>Car Age (Years)</label>
+            <input type="number" name="age" placeholder="Enter Car Age" required>
+        </div>
+
+        <div class="input-box">
+            <label>Engine Power (CC)</label>
+            <input type="number" name="power" placeholder="Enter Power" required>
+        </div>
+
+<div class="input-box">
+    <label>Brand</label>
+    <select name="brand" required>
+        <option value="">Select Brand</option>
+        <option value="1">Honda</option>
+        <option value="2">TVS</option>
+        <option value="3">Bajaj</option>
+        <option value="4">Yamaha</option>
+        <option value="5">Hero</option>
+        <option value="6">Royal Enfield</option>
+        <option value="7">Suzuki</option>
+        <option value="8">KTM</option>
+        <option value="9">Mahindra</option>
+        <option value="10">Ducati</option>
+        <option value="11">Harley-Davidson</option>
+        <option value="12">Aprilia</option>
+        <option value="13">BMW</option>
+        <option value="14">Benelli</option>
+        <option value="15">Jawa</option>
+        <option value="16">Triumph</option>
+        <option value="17">Kawasaki</option>
+        <option value="18">UM</option>
+        <option value="19">Moto Guzzi</option>
+        <option value="20">Husqvarna</option>
+    </select>
+</div>
+
+        <button type="submit">Predict Price</button>
+
+    </form>
+{% if prediction %}
+    <div style="margin-top:20px; padding:12px; background:#e7f7ff; border-radius:6px;">
+        <h3>Predicted Price: ₹ {{ prediction | round(2) }}</h3>
+    </div>
+{% endif %}
+
+</div>
+</body>
+</html>
+

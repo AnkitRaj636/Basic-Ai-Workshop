@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Type Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Customer Type Prediction Form</h2>
+
+    <form action="{{ url_for('predict') }}" method="post">
+
+        <div class="input-box">
+            <label>Type of Travel</label>
+            <select name="travel_type" required>
+                <option value="">Select</option>
+                <option value="0">Business Travel</option>
+                <option value="1">Personal Travel</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <label>Class</label>
+            <select name="travel_class" required>
+                <option value="">Select</option>
+                <option value="0">Eco</option>
+                <option value="1">Eco Plus</option>
+                <option value="2">Business</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <label>Satisfaction</label>
+            <select name="satisfaction" required>
+                <option value="">Select</option>
+                <option value="0">Neutral or Dissatisfied</option>
+                <option value="1">Satisfied</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <label>Flight Distance (in KM)</label>
+            <input type="number" name="flight_distance" required>
+        </div>
+
+        <button type="submit">Predict Customer Type</button>
+    </form>
+
+    <div class="result">
+        Predicted Customer Type: <strong>{{ prediction }}</strong>
+    </div>
+</div>
+
+</body>
+</html>
